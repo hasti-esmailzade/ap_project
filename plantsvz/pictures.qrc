@@ -1,0 +1,20 @@
+<RCC>
+    <qresource prefix="/img">
+        <file>pictures/Brain.png</file>
+        <file>pictures/field.png</file>
+        <file>pictures/sun.png</file>
+        <file>pictures/transparent plants/boomrang_transparent.png</file>
+        <file>pictures/transparent plants/jalapino_transparent.png</file>
+        <file>pictures/transparent plants/peashooter transparent.png</file>
+        <file>pictures/transparent plants/plum mine_transparent.png</file>
+        <file>pictures/transparent plants/two_peashooter_transparent.png</file>
+        <file>pictures/transparent plants/walnut_transparent.png</file>
+        <file>pictures/transparent zombies/astronaut zombie_transparent.png</file>
+        <file>pictures/transparent zombies/Bucket head zombie_trasparent.png</file>
+        <file>pictures/transparent zombies/leaf hair zombie_transparent.png</file>
+        <file>pictures/transparent zombies/purple hair zombie_transparent.png</file>
+        <file>pictures/transparent zombies/regular zombie_transparent.png</file>
+        <file>pictures/transparent zombies/tall zombie_transparent.png</file>
+    </qresource>
+    <qresource prefix="/"/>
+</RCC>
