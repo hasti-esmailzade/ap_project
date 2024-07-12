@@ -21,8 +21,13 @@ void plant::shoot()
 }
 
 void plant::decrease_health(int damage){
+    if(health <= 0){
+        this->hide();
+        return;
+    }
     this->health -= damage;
-    qDebug() << health << "\n";
+    qDebug() << "health plant:" << health << "\n";
+
 }
 
 int plant::get_Health()
@@ -56,12 +61,61 @@ Plum_Mine::Plum_Mine():plant(0,0,200,175)
     setPixmap(QPixmap(":/img/pictures/transparent plants/plum mine_transparent.png"));
 }
 
+void Plum_Mine::Plum_attack()
+{
+    QList<QGraphicsItem*> itemList = scene()->items();
+    for (int i=0;i<itemList.size();i++)
+    {
+        if(typeid(*(itemList[i]))==typeid(zombie) && itemList[i]->x()<x()+70 && x()-70 <itemList[i]->x() && itemList[i]->y()<y()+70 && y()-70 <itemList[i]->y())
+        {
+            zombie *collidingZombie = dynamic_cast<zombie*>(itemList[i]);
+            if (collidingZombie)
+            {
+                scene()->removeItem(this);
+                collidingZombie->decrease_health(Attack_power);
+            }
+        }
+    }
+}
+
 Jalapeno::Jalapeno():plant(0,0,300,150)
 {
     setPixmap(QPixmap(":/img/pictures/transparent plants/jalapino_transparent.png"));
-    ///highlightRect = new QGraphicsRectItem(100, this->pos().y(), 1000, 50);
-    //highlightRect->setBrush(QColor(255, 0, 0, 128));
-    //scene()->addItem(highlightRect);
+
+}
+
+void Jalapeno::Attack_Jalapeno()
+{
+    highlightRect = new QGraphicsRectItem(110, this->pos().y(), 930, 65);
+    highlightRect->setBrush(QColor(255, 0, 0, 128));
+    scene()->addItem(highlightRect);
+    QList<QGraphicsItem*> itemList = scene()->items();
+    //should check
+    for (QGraphicsItem* item : itemList) {
+
+        if (item->pos().y()>=110 && item->pos().y()<=1030 ) {
+            zombie* _zombie = dynamic_cast<zombie*>(item);
+            if (_zombie) {
+                _zombie->decrease_health(300);
+                if (_zombie->get_Health() == 0) {
+                    scene()->removeItem(_zombie);
+                    _zombie->deleteLater();
+                    delete _zombie;
+                }
+            }
+        }
+    }
+
+    QTimer *timer = new QTimer(this);
+    connect(timer,&QTimer::timeout, this,&Jalapeno::delete_jalapeno);
+    timer->start(1000);
+
+}
+
+void Jalapeno::delete_jalapeno()
+{
+    scene()->removeItem(highlightRect);
+    this->hide();
 }
 
 Boomerang::Boomerang() : plant(200, 1, 15, 125) {

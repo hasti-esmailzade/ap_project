@@ -105,7 +105,7 @@ void Tall_zombie::moveLeft() {
     }
 
     if (isCollidingWithPlant) {
-        return; // Do not move if colliding with a plant
+       return; // Do not move if colliding with a plant
     }
 
     QList<QGraphicsItem*> colliding_items = collidingItems();

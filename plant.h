@@ -47,13 +47,16 @@ class Plum_Mine : public plant
 {
 public:
     Plum_Mine();
+    void Plum_attack();
 };
 
 class Jalapeno : public plant
 {
 public:
     Jalapeno();
-    //QGraphicsRectItem *highlightRect;
+    QGraphicsRectItem *highlightRect;
+    void Attack_Jalapeno();
+    void delete_jalapeno();
 };
 
 class Boomerang : public plant {
