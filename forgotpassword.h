@@ -35,8 +35,8 @@ private slots:
 
 private:
     Ui::ForgotPassword *ui;
-    bool IsMatch;
-    bool IsValidPassword;
+    bool IsMatch = false;
+    bool IsValidPassword = false;
     QVector<person> persons;
 
 };

@@ -4,7 +4,6 @@
 #include <QObject>
 #include <QGraphicsPixmapItem>
 #include <QTimer>
-#include "plant.h"
 class zombie : public QObject , public QGraphicsPixmapItem
 {
     Q_OBJECT

@@ -38,10 +38,10 @@ private slots:
 private:
     Ui::SignUp *ui;
     QVector<person> persons;
-    bool IsValidUsername;
-    bool IsValidPassword;
-    bool IsValidEmail;
-    bool IsValidPhone;
+    bool IsValidUsername = false;
+    bool IsValidPassword = false;
+    bool IsValidEmail = false;
+    bool IsValidPhone = false;
 
     LogPage *login_page;
 };

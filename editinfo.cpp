@@ -91,7 +91,7 @@ void EditInfo::validatePassword()
 {
     QString username = ui->Username_lineEdit->text();
     QString _password = ui->Password_lineEdit->text();
-    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Md4);
+    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Sha256);
     QString digest = QString(bytes.toHex());
     _password = digest;
 
@@ -184,7 +184,7 @@ void EditInfo::WriteOnFile()
     QString _phone = ui->Phone_lineEdit->text();
     QString _email = ui->Email_lineEdit->text();
     QString _password = ui->Password_lineEdit->text();
-    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Md4);
+    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Sha256);
     QString digest = QString(bytes.toHex());
     _password = digest;
 

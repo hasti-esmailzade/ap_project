@@ -1,20 +1,17 @@
-<RCC>
-    <qresource prefix="/img">
-        <file>pictures/Brain.png</file>
-        <file>pictures/field.png</file>
-        <file>pictures/sun.png</file>
-        <file>pictures/transparent plants/boomrang_transparent.png</file>
-        <file>pictures/transparent plants/jalapino_transparent.png</file>
-        <file>pictures/transparent plants/peashooter transparent.png</file>
-        <file>pictures/transparent plants/plum mine_transparent.png</file>
-        <file>pictures/transparent plants/two_peashooter_transparent.png</file>
-        <file>pictures/transparent plants/walnut_transparent.png</file>
-        <file>pictures/transparent zombies/astronaut zombie_transparent.png</file>
-        <file>pictures/transparent zombies/Bucket head zombie_trasparent.png</file>
-        <file>pictures/transparent zombies/leaf hair zombie_transparent.png</file>
-        <file>pictures/transparent zombies/purple hair zombie_transparent.png</file>
-        <file>pictures/transparent zombies/regular zombie_transparent.png</file>
-        <file>pictures/transparent zombies/tall zombie_transparent.png</file>
-    </qresource>
-    <qresource prefix="/"/>
-</RCC>
+<RCC><qresource prefix="/img">
+  <file alias="pictures/Brain.png">../assets/token-00.svg</file>
+  <file alias="pictures/field.png">../assets/board.svg</file>
+  <file alias="pictures/sun.png">../assets/token-05.svg</file>
+  <file alias="pictures/transparent plants/boomrang_transparent.png">../assets/token-07.svg</file>
+  <file alias="pictures/transparent plants/jalapino_transparent.png">../assets/token-08.svg</file>
+  <file alias="pictures/transparent plants/peashooter transparent.png">../assets/token-09.svg</file>
+  <file alias="pictures/transparent plants/plum mine_transparent.png">../assets/token-10.svg</file>
+  <file alias="pictures/transparent plants/two_peashooter_transparent.png">../assets/token-11.svg</file>
+  <file alias="pictures/transparent plants/walnut_transparent.png">../assets/token-12.svg</file>
+  <file alias="pictures/transparent zombies/Bucket head zombie_trasparent.png">../assets/token-13.svg</file>
+  <file alias="pictures/transparent zombies/astronaut zombie_transparent.png">../assets/token-14.svg</file>
+  <file alias="pictures/transparent zombies/leaf hair zombie_transparent.png">../assets/token-15.svg</file>
+  <file alias="pictures/transparent zombies/purple hair zombie_transparent.png">../assets/token-16.svg</file>
+  <file alias="pictures/transparent zombies/regular zombie_transparent.png">../assets/token-17.svg</file>
+  <file alias="pictures/transparent zombies/tall zombie_transparent.png">../assets/token-18.svg</file>
+</qresource></RCC>

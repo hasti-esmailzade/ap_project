@@ -110,7 +110,7 @@ void SignUp::WriteOnFile()
     QString _phone = ui->Phone_lineEdit->text();
     QString _email = ui->Email_lineEdit->text();
     QString _password = ui->Password_lineEdit->text();
-    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Md4);
+    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Sha256);
     QString digest = QString(bytes.toHex());
     _password = digest;
 
@@ -153,8 +153,8 @@ void SignUp::validatePassword()
 
 void SignUp::validateUsername()
 {
-    IsValidUsername = true;
     QString username = ui->Username_lineEdit->text();
+    IsValidUsername = !username.trimmed().isEmpty();
     QPalette palette = ui->lValidUsername->palette();
     for (person &p : persons) {
         if(p.Get_UserName() == username){
@@ -181,9 +181,8 @@ SignUp::~SignUp()
 
 void SignUp::on_Next_PushButton_clicked()
 {
-    if ( IsValidEmail && IsValidPassword && IsValidPhone && IsValidUsername){
-        WriteOnFile();
-    }
+    if (!(IsValidEmail && IsValidPassword && IsValidPhone && IsValidUsername) || ui->Name_lineEdit->text().trimmed().isEmpty()) return;
+    WriteOnFile();
     login_page = new LogPage();
     login_page->show();
     this->hide();

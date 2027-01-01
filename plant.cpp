@@ -1,3 +1,8 @@
+#include "bullet.h"
+#include "boomerangbullet.h"
+#include "zombie.h"
+#include "QGraphicsScene"
+#include "QTimer"
 
 #include "plant.h"
 #include <QDebug>
@@ -15,17 +20,15 @@ plant::plant(int _health, int _Firing_Rate, int _Attack_power, int _sun_need)
 
 void plant::shoot()
 {
+    if (!scene() || !isVisible()) return;
     bullet *newBullet = new bullet(Attack_power);
     newBullet->setPos(x()+50, y()); // Set initial position of the bullet
     scene()->addItem(newBullet);
 }
 
 void plant::decrease_health(int damage){
-    if(health <= 0){
-        this->hide();
-        return;
-    }
-    this->health -= damage;
+    health = qMax(0, health - qMax(0, damage));
+    if (health == 0) hide();
     qDebug() << "health plant:" << health << "\n";
 
 }
@@ -100,7 +103,6 @@ void Jalapeno::Attack_Jalapeno()
                 if (_zombie->get_Health() == 0) {
                     scene()->removeItem(_zombie);
                     _zombie->deleteLater();
-                    delete _zombie;
                 }
             }
         }
@@ -108,13 +110,15 @@ void Jalapeno::Attack_Jalapeno()
 
     QTimer *timer = new QTimer(this);
     connect(timer,&QTimer::timeout, this,&Jalapeno::delete_jalapeno);
+    timer->setSingleShot(true);
     timer->start(1000);
 
 }
 
 void Jalapeno::delete_jalapeno()
 {
-    scene()->removeItem(highlightRect);
+    delete highlightRect;
+    highlightRect = nullptr;
     this->hide();
 }
 
@@ -124,6 +128,7 @@ Boomerang::Boomerang() : plant(200, 1, 15, 125) {
 }
 
 void Boomerang::shoot(){
+    if (!scene() || !isVisible()) return;
     // Create bullets going right and left
     BoomerangBullet* bulletRight = new BoomerangBullet(15, BoomerangBullet::Right);
     BoomerangBullet* bulletLeft = new BoomerangBullet(15, BoomerangBullet::Left);
@@ -134,5 +139,4 @@ void Boomerang::shoot(){
     scene()->addItem(bulletRight);
     scene()->addItem(bulletLeft);
 
-    scene()->addItem(this);
 }

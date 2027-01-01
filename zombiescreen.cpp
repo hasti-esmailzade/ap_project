@@ -1,3 +1,4 @@
+#include <QScopeGuard>
 #include "zombiescreen.h"
 
 zombiescreen::zombiescreen()
@@ -88,7 +89,7 @@ void zombiescreen::mousePressEvent(QMouseEvent *event)
         dragged_tall_z = new TallZombieCard();
         dragged_tall_z->setScale(0.06);
         scene->addItem(dragged_tall_z);
-        dragged_leafhead->setPos(event->pos());
+        dragged_tall_z->setPos(event->pos());
     }
     else if(_bucket->isUnderMouse()) {
         zombie_type = 4;
@@ -138,6 +139,8 @@ void zombiescreen::mouseMoveEvent(QMouseEvent *event)
 
 void zombiescreen::mouseReleaseEvent(QMouseEvent *event)
 {
+    if (zombie_type == 0) return;
+    auto reset = qScopeGuard([this] { zombie_type = 0; });
     int x_zombie = Round_X(event->pos().x());
     int y_zombie = Round_Y(event->pos().y());
     if( x_zombie < 0 || y_zombie < 0){

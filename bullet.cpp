@@ -14,6 +14,7 @@ bullet::bullet(int _attackPower):attackPower(_attackPower)
 
 void bullet::move()
 {
+    if (!scene()) return;
     //collides with zombie
     QList<QGraphicsItem*> colliding_items=collidingItems();
     for (int i=0;i<colliding_items.size();i++)

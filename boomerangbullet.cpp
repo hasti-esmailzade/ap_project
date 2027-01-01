@@ -15,6 +15,7 @@ BoomerangBullet::BoomerangBullet(int attack_power, Direction direction, QGraphic
 }
 
 void BoomerangBullet::move() {
+    if (!scene()) return;
     if (direction == Right) {
         setPos(x() + 20, y()); // مقدار جابجایی در هر تیک را افزایش دهید تا سرعت بیشتر شود
         if (x() >= 1000) {

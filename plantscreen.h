@@ -36,10 +36,10 @@ private:
     BoomerangCard *dragged_boomerang = nullptr;
 
     JalapenoCard *_jalapeno;
-    JalapenoCard *dragged_jalapeno;
+    JalapenoCard *dragged_jalapeno = nullptr;
 
     Plum_MineCard *_plum_mine;
-    Plum_MineCard *dragged_plum_mine;
+    Plum_MineCard *dragged_plum_mine = nullptr;
 
     bool IsFree[6][6];
 

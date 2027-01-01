@@ -1,3 +1,4 @@
+#include <QScopeGuard>
 #include "plantscreen.h"
 #include "plant.h"
 #include <QDebug>
@@ -156,6 +157,8 @@ void plantScreen::mouseMoveEvent(QMouseEvent *event)
 
 void plantScreen::mouseReleaseEvent(QMouseEvent *event)
 {
+    if (plant_type == 0) return;
+    auto reset = qScopeGuard([this] { plant_type = 0; });
     int x_plant = Round_X(event->pos().x());
     int y_plant = Round_Y(event->pos().y());
     if(x_plant < 0 || y_plant < 0 ){
@@ -411,8 +414,7 @@ bool plantScreen::CheckFree(int x, int y)
     else if (x == 355 && y == 400) { return IsFree[5][3];}
     else if (x == 435 && y == 400) { return IsFree[5][4];}
     else if (x == 510 && y == 400) { return IsFree[5][5];}
-
-
+    return true; // invalid position
 }
 
 void plantScreen::MakeFull(int x, int y)
@@ -440,17 +442,17 @@ void plantScreen::MakeFull(int x, int y)
     else if (x == 280 && y == 253) {  IsFree[3][2] = true;}
     else if (x == 355 && y == 253) {  IsFree[3][3] = true;}
     else if (x == 435 && y == 253) {  IsFree[3][4] = true;}
-    else if (x == 510 && y == 253) {  IsFree[3][5] = false;}
-    else if (x == 125 && y == 326){  IsFree[4][0] = false; }
-    else if (x == 200 && y == 326) {  IsFree[4][1] = false;}
-    else if (x == 280 && y == 326) {  IsFree[4][2] = false;}
-    else if (x == 355 && y == 326) {  IsFree[4][3] = false;}
-    else if (x == 435 && y == 326) {  IsFree[4][4] = false;}
-    else if (x == 510 && y == 326) {  IsFree[4][5] = false;}
-    else if (x == 125 && y == 400){  IsFree[5][0] = false; }
-    else if (x == 200 && y == 400) {  IsFree[5][1] = false;}
-    else if (x == 280 && y == 400) {  IsFree[5][2] = false;}
-    else if (x == 355 && y == 400) {  IsFree[5][3] = false;}
-    else if (x == 435 && y == 400) {  IsFree[5][4] = false;}
-    else if (x == 510 && y == 400) {  IsFree[5][5] = false;}
+    else if (x == 510 && y == 253) {  IsFree[3][5] = true;}
+    else if (x == 125 && y == 326){  IsFree[4][0] = true; }
+    else if (x == 200 && y == 326) {  IsFree[4][1] = true;}
+    else if (x == 280 && y == 326) {  IsFree[4][2] = true;}
+    else if (x == 355 && y == 326) {  IsFree[4][3] = true;}
+    else if (x == 435 && y == 326) {  IsFree[4][4] = true;}
+    else if (x == 510 && y == 326) {  IsFree[4][5] = true;}
+    else if (x == 125 && y == 400){  IsFree[5][0] = true; }
+    else if (x == 200 && y == 400) {  IsFree[5][1] = true;}
+    else if (x == 280 && y == 400) {  IsFree[5][2] = true;}
+    else if (x == 355 && y == 400) {  IsFree[5][3] = true;}
+    else if (x == 435 && y == 400) {  IsFree[5][4] = true;}
+    else if (x == 510 && y == 400) {  IsFree[5][5] = true;}
 }

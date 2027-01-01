@@ -18,22 +18,22 @@ private:
     int zombie_type = 0;
 
     RegularCard *_regular;
-    RegularCard *dragged_regular;
+    RegularCard *dragged_regular = nullptr;
 
     LeafHeadCard *_leafhead;
-    LeafHeadCard *dragged_leafhead;
+    LeafHeadCard *dragged_leafhead = nullptr;
 
     TallZombieCard *_tall_z;
-    TallZombieCard *dragged_tall_z;
+    TallZombieCard *dragged_tall_z = nullptr;
 
     BucketHeadCard *_bucket;
-    BucketHeadCard *dragged_bucket;
+    BucketHeadCard *dragged_bucket = nullptr;
 
     AstronautCard *_astronaut;
-    AstronautCard *dragged_astronaut;
+    AstronautCard *dragged_astronaut = nullptr;
 
     PurpleHairCard *_purple_z;
-    PurpleHairCard *dragged_purple;
+    PurpleHairCard *dragged_purple = nullptr;
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;

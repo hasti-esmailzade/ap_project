@@ -147,7 +147,7 @@ void ForgotPassword::WriteOnFile()
     QString _phone = ui->Phone_lineEdit->text();
     QString pass = ui->Password_lineEdit->text();
 
-    QByteArray bytes = QCryptographicHash::hash(pass.toUtf8(), QCryptographicHash::Md4);
+    QByteArray bytes = QCryptographicHash::hash(pass.toUtf8(), QCryptographicHash::Sha256);
     QString digest = QString(bytes.toHex());
     pass = digest;
 

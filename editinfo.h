@@ -37,10 +37,10 @@ private slots:
 private:
     Ui::EditInfo *ui;
     QVector<person> persons;
-    bool CorrectPass;
-    bool IsValidPassword;
-    bool IsValidEmail;
-    bool IsValidPhone;
+    bool CorrectPass = false;
+    bool IsValidPassword = false;
+    bool IsValidEmail = false;
+    bool IsValidPhone = false;
 
 };
 

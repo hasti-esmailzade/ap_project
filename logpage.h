@@ -36,7 +36,7 @@ private slots:
 private:
     Ui::LogPage *ui;
     QVector<person> persons;
-    bool CorrectPass;
+    bool CorrectPass = false;
 
     ForgotPassword *forgot_page;
 };

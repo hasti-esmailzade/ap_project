@@ -26,6 +26,7 @@ public:
 
 private slots:
     void on_edit_pushButton_clicked();
+    void on_start_pushButton_clicked();
 
 private:
     Ui::Game_Menu *ui;

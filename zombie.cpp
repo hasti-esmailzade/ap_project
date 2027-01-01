@@ -1,3 +1,6 @@
+#include <QPointer>
+#include "plant.h"
+#include "QGraphicsScene"
 #include "zombie.h"
 
 zombie::zombie(QObject *parent)
@@ -22,7 +25,7 @@ void zombie::set_Time_between_Attacks(double _Time_between_Attacks) { Time_betwe
 void zombie::set_Brain_need(int _Brain_need) { Brain_need = _Brain_need; }
 
 void zombie::decrease_health(int damage) {
-    Health -= damage;
+    Health = qMax(0, Health - qMax(0, damage));
 }
 
 void zombie::moveLeft() {
@@ -45,12 +48,9 @@ void zombie::moveLeft() {
             if (collidingPlant) {
                 isCollidingWithPlant = true; // Set the flag to true
                 collidingPlant->decrease_health(Attack_power); // Decrease plant health
-                QTimer::singleShot(Time_between_Attacks * 1000, this, [=]() { // Attack interval
-                    if (collidingPlant->get_Health() <= 0) {
-                        isCollidingWithPlant = false; // Reset the flag once the plant is deleted
-                    }
-                    collidingPlant->decrease_health(Attack_power); // Keep attacking
-                    moveLeft(); // Re-check for movement
+                QTimer::singleShot(int(Time_between_Attacks * 1000), this, [this] {
+                    isCollidingWithPlant = false;
+                    moveLeft();
                 });
                 return;
             }
@@ -119,12 +119,9 @@ void Tall_zombie::moveLeft() {
             if (collidingPlant) {
                 isCollidingWithPlant = true; // Set the flag to true
                 collidingPlant->decrease_health(Attack_power); // Decrease plant health
-                QTimer::singleShot(Time_between_Attacks * 1000, this, [=]() { // Attack interval
-                    if (collidingPlant->get_Health() <= 0) {
-                        isCollidingWithPlant = false; // Reset the flag once the plant is deleted
-                    }
-                    collidingPlant->decrease_health(Attack_power); // Keep attacking
-                    moveLeft(); // Re-check for movement
+                QTimer::singleShot(int(Time_between_Attacks * 1000), this, [this] {
+                    isCollidingWithPlant = false;
+                    moveLeft();
                 });
                 return;
             }

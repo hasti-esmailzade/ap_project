@@ -3,8 +3,6 @@
 
 #include <QObject>
 #include <QGraphicsPixmapItem>
-#include "bullet.h"
-#include "boomerangbullet.h"
 #include <QGraphicsRectItem>
 #include <QPen>
 #include <QBrush>

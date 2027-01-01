@@ -1,4 +1,5 @@
 #include "logpage.h"
+#include "game_menu.h"
 #include "ui_logpage.h"
 
 LogPage::LogPage(QWidget *parent)
@@ -81,7 +82,7 @@ void LogPage::CheckPassword()
 {
     QString username = ui->Usernamel_lineEdit->text();
     QString _password = ui->Password_lineEdit->text();
-    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Md4);
+    QByteArray bytes = QCryptographicHash::hash(_password.toUtf8(), QCryptographicHash::Sha256);
     QString digest = QString(bytes.toHex());
     _password = digest;
 
@@ -113,9 +114,12 @@ void LogPage::CheckPassword()
 
 void LogPage::on_Next_pushButton_clicked()
 {
-    if(CorrectPass){
-        return;
-    }
+    CheckPassword();
+    if (!CorrectPass) return;
+    auto *menu = new Game_Menu();
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+    menu->show();
+    hide();
 }
 
 
