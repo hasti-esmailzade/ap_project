@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+*.pro.user*
+*.o
+*.obj
+*.app
+build/
+Makefile*
+.qmake.stash
+moc_*.cpp
+ui_*.h
+qrc_*.cpp

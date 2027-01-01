@@ -1,14 +1,14 @@
-# Plants vs Zombies Simulation
+# Qt Grid Strategy Game — Coursework Prototype
 
-This project is for the AP course and is implemented using the Qt framework and C++ language. It simulates the game Plants vs Zombies.
+An Advanced Programming coursework project using C++ and Qt Widgets. The original design explores two-player rounds with opposing roles, role switching and grid-based combat.
 
-## Project Description
+## Repository organization
 
-The game is designed such that in two rounds, two players randomly take on the roles of plants and zombies, and then switch roles to attack each other. Ultimately, if the zombies reach the final house, they win; otherwise, the plants win.
+- Root-level C++ and Qt Designer files: menus, account screens, entity types and game logic.
+- `plantsvz/`: a separate development iteration with its own qmake project file.
 
-## Installation and Setup
+## Build notes
 
-To run this project, you will need:
+Open `plantsvz/plantsvz.pro` in Qt Creator with a Qt Widgets desktop kit supporting C++17. The original repository does not include every resource or build configuration needed for a standalone packaged release; the root-level prototype and nested iteration are preserved as coursework source.
 
-Qt installed
-A C++ compiler
+The project is an educational prototype, not an official commercial game. 
