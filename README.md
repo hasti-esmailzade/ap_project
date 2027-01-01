@@ -1,5 +1,7 @@
 # Qt Grid Strategy — Advanced Programming Coursework
 
+[![CI](https://github.com/hasti-esmailzade/ap_project/actions/workflows/ci.yml/badge.svg)](https://github.com/hasti-esmailzade/ap_project/actions/workflows/ci.yml)
+
 A C++17/Qt Widgets coursework prototype with separate grid views, drag-and-drop entities, timers, resource counters, combat objects and local account screens. This repository preserves the student's source and uses original geometric placeholder graphics instead of unavailable or unlicensed visual assets.
 
 ## Build
