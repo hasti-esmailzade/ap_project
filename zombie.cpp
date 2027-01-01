@@ -26,45 +26,23 @@ void zombie::set_Brain_need(int _Brain_need) { Brain_need = _Brain_need; }
 
 void zombie::decrease_health(int damage) {
     Health = qMax(0, Health - qMax(0, damage));
+    if (Health == 0) { hide(); if (movementTimer) movementTimer->stop(); }
 }
 
 void zombie::moveLeft() {
-    if (Health <= 0) {
-        this->hide();
+    if (!scene() || scene()->property("finished").toBool() || Health <= 0 || !isVisible()) return;
+    if (isCollidingWithPlant) return;
+    for (auto *item : collidingItems()) {
+        if (auto *mine = dynamic_cast<Plum_Mine*>(item); mine && mine->isVisible()) { mine->Plum_attack(); if (Health <= 0) return; }
+        auto *target = dynamic_cast<plant*>(item);
+        if (!target || !target->isVisible() || target->get_Health() <= 0) continue;
+        target->decrease_health(Attack_power);
+        isCollidingWithPlant = true;
+        QTimer::singleShot(int(Time_between_Attacks*1000), this, [this] { isCollidingWithPlant = false; });
         return;
     }
-
-    if (isCollidingWithPlant) {
-        return; // Do not move if colliding with a plant
-    }
-
-    QList<QGraphicsItem*> colliding_items = collidingItems();
-    for (int i = 0; i < colliding_items.size(); i++) {
-        if (typeid(*(colliding_items[i])) == typeid(Walnut)) {
-            break;
-        } else {
-            //qDebug() << "before casting\n";
-            plant *collidingPlant = dynamic_cast<plant*>(colliding_items[i]);
-            if (collidingPlant) {
-                isCollidingWithPlant = true; // Set the flag to true
-                collidingPlant->decrease_health(Attack_power); // Decrease plant health
-                QTimer::singleShot(int(Time_between_Attacks * 1000), this, [this] {
-                    isCollidingWithPlant = false;
-                    moveLeft();
-                });
-                return;
-            }
-        }
-    }
-
-    if (this->pos().x() > 105) {
-        if (scene()) {
-            setPos(x() - 1, y()); // Move the zombie to the left by 1 unit
-        }
-    } else {
-        this->hide();
-    }
-    //qDebug() << Health;
+    if (x() > 105) setX(x()-1);
+    else { scene()->setProperty("breached",true); hide(); movementTimer->stop(); }
 }
 
 Regular_zombie::Regular_zombie()
@@ -94,48 +72,7 @@ Tall_zombie::Tall_zombie()
     connect(movementTimer, &QTimer::timeout, this, &zombie::moveLeft);
     movementTimer->start(Movement_delay * 22);
 }
-void Tall_zombie::moveLeft() {
-    if (Health <= 0) {
-        this->hide();
-        if (scene()) {
-            scene()->removeItem(this);
-        }
-        delete this;
-        return;
-    }
-
-    if (isCollidingWithPlant) {
-       return; // Do not move if colliding with a plant
-    }
-
-    QList<QGraphicsItem*> colliding_items = collidingItems();
-    for (int i = 0; i < colliding_items.size(); i++) {
-        if (typeid(*(colliding_items[i])) == typeid(Walnut)) {
-            break;
-        } else {
-            qDebug() << "before casting\n";
-            plant *collidingPlant = dynamic_cast<plant*>(colliding_items[i]);
-            qDebug() << "after casting\n";
-            if (collidingPlant) {
-                isCollidingWithPlant = true; // Set the flag to true
-                collidingPlant->decrease_health(Attack_power); // Decrease plant health
-                QTimer::singleShot(int(Time_between_Attacks * 1000), this, [this] {
-                    isCollidingWithPlant = false;
-                    moveLeft();
-                });
-                return;
-            }
-        }
-    }
-
-    if (this->pos().x() > 105) {
-        if (scene()) {
-            setPos(x() - 1, y()); // Move the zombie to the left by 1 unit
-        }
-    } else {
-        this->hide();
-    }
-}
+void Tall_zombie::moveLeft() { zombie::moveLeft(); }
 
 Astronaut_zombie::Astronaut_zombie()
     : zombie(500, 1, 20, 1, 200) {

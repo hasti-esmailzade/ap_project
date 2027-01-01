@@ -1,9 +1,10 @@
+#include <QGraphicsScene>
 #include "brain.h"
 
 brain::brain(QGraphicsView *v): v(v)
 {
     setPixmap(QPixmap(":/img/pictures/Brain.png"));
-    setScale(0.2);
+    setScale(0.08);
 
     ShowTimerbrain = new QTimer(this);
     HideTimerbrain = new QTimer(this);
@@ -18,11 +19,15 @@ brain::brain(QGraphicsView *v): v(v)
     scorebrainLabel->setAlignment(Qt::AlignCenter);
     scorebrainLabel->setStyleSheet("background-color: rgb(80, 122, 68);");
     scorebrainLabel->setFixedSize(150,40);
-    scorebrainLabel->move(185, 200);
+    scorebrainLabel->move(8, 8);
+    scorebrainLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
     scorebrainLabel->show();
 
     // Start the show timer
+    HideTimerbrain->setSingleShot(true);
     ShowTimerbrain->start(5000);
+    hide();
+    Update_label();
 }
 
 int brain::Get_score()
@@ -41,18 +46,18 @@ void brain::Update_label()
     scorebrainLabel->setText("brain: " + QString::number(scorebrain));
 }
 
-void brain::mousePressEvent(QGraphicsSceneMouseEvent *event)
-{
-    if (this->isVisible()) {
-        scorebrain += 25;
-        scorebrainLabel->setText("brain: " + QString::number(scorebrain));
-        this->hide();
-        HideTimerbrain->stop();
-    }
+void brain::mousePressEvent(QGraphicsSceneMouseEvent *event) { event->ignore(); }
+void brain::collect() {
+    if (!isVisible()) return;
+    scorebrain += 25;
+    Update_label();
+    hide();
+    HideTimerbrain->stop();
 }
 
 void brain::Showbrain()
 {
+    if (scene() && scene()->property("finished").toBool()) return;
 
     int x = QRandomGenerator::global()->bounded(580, 950);
     int y = QRandomGenerator::global()->bounded(37,443);
@@ -64,7 +69,7 @@ void brain::Showbrain()
     this->show();
 
     // Start the hide timer
-    HideTimerbrain->start(5000);
+    HideTimerbrain->start(3500);
 }
 
 void brain::Hidebrain()

@@ -20,7 +20,7 @@ plant::plant(int _health, int _Firing_Rate, int _Attack_power, int _sun_need)
 
 void plant::shoot()
 {
-    if (!scene() || !isVisible()) return;
+    if (!scene() || scene()->property("finished").toBool() || !isVisible()) return;
     bullet *newBullet = new bullet(Attack_power);
     newBullet->setPos(x()+50, y()); // Set initial position of the bullet
     scene()->addItem(newBullet);
@@ -28,7 +28,7 @@ void plant::shoot()
 
 void plant::decrease_health(int damage){
     health = qMax(0, health - qMax(0, damage));
-    if (health == 0) hide();
+    if (health == 0) { hide(); if (shootTimer) shootTimer->stop(); }
     qDebug() << "health plant:" << health << "\n";
 
 }
@@ -64,21 +64,14 @@ Plum_Mine::Plum_Mine():plant(0,0,200,175)
     setPixmap(QPixmap(":/img/pictures/transparent plants/plum mine_transparent.png"));
 }
 
-void Plum_Mine::Plum_attack()
-{
-    QList<QGraphicsItem*> itemList = scene()->items();
-    for (int i=0;i<itemList.size();i++)
-    {
-        if(typeid(*(itemList[i]))==typeid(zombie) && itemList[i]->x()<x()+70 && x()-70 <itemList[i]->x() && itemList[i]->y()<y()+70 && y()-70 <itemList[i]->y())
-        {
-            zombie *collidingZombie = dynamic_cast<zombie*>(itemList[i]);
-            if (collidingZombie)
-            {
-                scene()->removeItem(this);
-                collidingZombie->decrease_health(Attack_power);
-            }
-        }
+void Plum_Mine::Plum_attack() {
+    if (!scene() || !isVisible() || scene()->property("finished").toBool()) return;
+    for (auto *item : scene()->items()) {
+        auto *target = dynamic_cast<zombie*>(item);
+        if (target && target->isVisible() && qAbs(target->x()-x()) < 70 && qAbs(target->y()-y()) < 70)
+            target->decrease_health(Attack_power);
     }
+    hide();
 }
 
 Jalapeno::Jalapeno():plant(0,0,300,150)
@@ -87,39 +80,20 @@ Jalapeno::Jalapeno():plant(0,0,300,150)
 
 }
 
-void Jalapeno::Attack_Jalapeno()
-{
-    highlightRect = new QGraphicsRectItem(110, this->pos().y(), 930, 65);
-    highlightRect->setBrush(QColor(255, 0, 0, 128));
-    scene()->addItem(highlightRect);
-    QList<QGraphicsItem*> itemList = scene()->items();
-    //should check
-    for (QGraphicsItem* item : itemList) {
-
-        if (item->pos().y()>=110 && item->pos().y()<=1030 ) {
-            zombie* _zombie = dynamic_cast<zombie*>(item);
-            if (_zombie) {
-                _zombie->decrease_health(300);
-                if (_zombie->get_Health() == 0) {
-                    scene()->removeItem(_zombie);
-                    _zombie->deleteLater();
-                }
-            }
-        }
+void Jalapeno::Attack_Jalapeno() {
+    if (!scene() || !isVisible() || scene()->property("finished").toBool() || highlightRect) return;
+    highlightRect = scene()->addRect(90,y(),940,65,QPen(Qt::NoPen),QBrush(QColor(239,131,84,100)));
+    for (auto *item : scene()->items()) {
+        auto *target = dynamic_cast<zombie*>(item);
+        if (target && target->isVisible() && qAbs(target->y()-y()) < 35) target->decrease_health(Attack_power);
     }
-
-    QTimer *timer = new QTimer(this);
-    connect(timer,&QTimer::timeout, this,&Jalapeno::delete_jalapeno);
-    timer->setSingleShot(true);
-    timer->start(1000);
-
+    QTimer::singleShot(1000,this,&Jalapeno::delete_jalapeno);
 }
-
-void Jalapeno::delete_jalapeno()
-{
+void Jalapeno::delete_jalapeno() {
+    if (!scene() || scene()->property("finished").toBool()) return;
     delete highlightRect;
     highlightRect = nullptr;
-    this->hide();
+    hide();
 }
 
 Boomerang::Boomerang() : plant(200, 1, 15, 125) {
@@ -128,7 +102,7 @@ Boomerang::Boomerang() : plant(200, 1, 15, 125) {
 }
 
 void Boomerang::shoot(){
-    if (!scene() || !isVisible()) return;
+    if (!scene() || scene()->property("finished").toBool() || !isVisible()) return;
     // Create bullets going right and left
     BoomerangBullet* bulletRight = new BoomerangBullet(15, BoomerangBullet::Right);
     BoomerangBullet* bulletLeft = new BoomerangBullet(15, BoomerangBullet::Left);

@@ -21,6 +21,7 @@ protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 public:
     sun(QGraphicsView *v);
+    void collect();
     int Get_Score();
     void Set_Score(int _score);
     void Update_Label();

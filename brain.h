@@ -23,6 +23,7 @@ protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 public:
     brain(QGraphicsView *v);
+    void collect();
     int Get_score();
     void Set_score(int);
     void Update_label();

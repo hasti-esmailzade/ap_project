@@ -1,3 +1,5 @@
+#include <QGraphicsScene>
+#include <QGraphicsSceneMouseEvent>
 #include "sun.h"
 
 sun::sun(QGraphicsView *v)
@@ -18,11 +20,15 @@ sun::sun(QGraphicsView *v)
     scoreSunLabel->setAlignment(Qt::AlignCenter);
     scoreSunLabel->setStyleSheet("background-color: rgb(80, 122, 68);");
     scoreSunLabel->setFixedSize(150,40);
-    scoreSunLabel->move(185, 200);
+    scoreSunLabel->move(8, 8);
+    scoreSunLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
     scoreSunLabel->show();
 
     // Start the show timer
+    HideTimerSun->setSingleShot(true);
     ShowTimerSun->start(5000);
+    hide();
+    Update_Label();
 }
 
 int sun::Get_Score()
@@ -41,18 +47,18 @@ void sun::Update_Label()
     scoreSunLabel->setText("Sun: " + QString::number(scoreSun));
 }
 
-void sun::mousePressEvent(QGraphicsSceneMouseEvent *event)
-{
-    if (this->isVisible()) {
-        scoreSun += 25;
-        scoreSunLabel->setText("Sun: " + QString::number(scoreSun));
-        this->hide();
-        HideTimerSun->stop();
-    }
+void sun::mousePressEvent(QGraphicsSceneMouseEvent *event) { event->ignore(); }
+void sun::collect() {
+    if (!isVisible()) return;
+    scoreSun += 25;
+    Update_Label();
+    hide();
+    HideTimerSun->stop();
 }
 
 void sun::ShowSun()
 {
+    if (scene() && scene()->property("finished").toBool()) return;
 
     int x = QRandomGenerator::global()->bounded(117, 580);
     int y = QRandomGenerator::global()->bounded(37,445);
@@ -64,7 +70,7 @@ void sun::ShowSun()
     this->show();
 
     // Start the hide timer
-    HideTimerSun->start(5000);
+    HideTimerSun->start(3500);
 }
 
 void sun::HideSun()

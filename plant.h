@@ -23,7 +23,7 @@ protected:
 public slots:
     void shoot();
 protected:
-    QTimer *shootTimer;
+    QTimer *shootTimer = nullptr;
 };
 class Peashooter : public plant{
 public:
@@ -52,7 +52,7 @@ class Jalapeno : public plant
 {
 public:
     Jalapeno();
-    QGraphicsRectItem *highlightRect;
+    QGraphicsRectItem *highlightRect = nullptr;
     void Attack_Jalapeno();
     void delete_jalapeno();
 };

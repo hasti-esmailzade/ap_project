@@ -2,6 +2,7 @@
 #include "plantscreen.h"
 #include "zombiescreen.h"
 #include "ui_game_menu.h"
+#include "local_session.h"
 
 Game_Menu::Game_Menu(QWidget *parent)
     : QMainWindow(parent)
@@ -32,13 +33,8 @@ void Game_Menu::on_edit_pushButton_clicked()
 }
 
 
-void Game_Menu::on_start_pushButton_clicked()
-{
-    auto *left = new plantScreen();
-    auto *right = new zombiescreen();
-    left->setAttribute(Qt::WA_DeleteOnClose);
-    right->setAttribute(Qt::WA_DeleteOnClose);
-    left->show();
-    right->show();
+void Game_Menu::on_start_pushButton_clicked() {
+    auto *session = new LocalSession();
+    session->setAttribute(Qt::WA_DeleteOnClose);
+    session->show();
 }
-

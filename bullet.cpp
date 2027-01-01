@@ -14,13 +14,13 @@ bullet::bullet(int _attackPower):attackPower(_attackPower)
 
 void bullet::move()
 {
-    if (!scene()) return;
+    if (!scene() || scene()->property("finished").toBool()) return;
     //collides with zombie
     QList<QGraphicsItem*> colliding_items=collidingItems();
     for (int i=0;i<colliding_items.size();i++)
     {
         zombie *collidingZombie = dynamic_cast<zombie*>(colliding_items[i]);
-        if (collidingZombie)
+        if (collidingZombie && collidingZombie->isVisible() && collidingZombie->get_Health()>0)
         {
             scene()->removeItem(this);
             collidingZombie->decrease_health(attackPower);// Assuming the bullet decreases health

@@ -15,7 +15,7 @@ BoomerangBullet::BoomerangBullet(int attack_power, Direction direction, QGraphic
 }
 
 void BoomerangBullet::move() {
-    if (!scene()) return;
+    if (!scene() || scene()->property("finished").toBool()) return;
     if (direction == Right) {
         setPos(x() + 20, y()); // مقدار جابجایی در هر تیک را افزایش دهید تا سرعت بیشتر شود
         if (x() >= 1000) {
@@ -36,7 +36,7 @@ void BoomerangBullet::move() {
     QList<QGraphicsItem*> colliding_items = collidingItems();
     for (QGraphicsItem* item : colliding_items) {
         zombie* collidingZombie = dynamic_cast<zombie*>(item);
-        if (collidingZombie) {
+        if (collidingZombie && collidingZombie->isVisible() && collidingZombie->get_Health()>0) {
             qDebug() << "BoomerangBullet hit a zombie";
             collidingZombie->decrease_health(attack_power);
             // بومرنگ ناپدید نشود و به حرکت ادامه دهد

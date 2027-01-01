@@ -1,71 +1,33 @@
-#ifndef PLANTSCREEN_H
-#define PLANTSCREEN_H
-
+#pragma once
 #include <QGraphicsView>
-#include <QWidget>
-#include <QMainWindow>
 #include <QGraphicsScene>
-#include <QPixmap>
 #include <QGraphicsPixmapItem>
-#include <sun.h>
-#include "plant.h"
+#include <array>
+#include "sun.h"
 #include "plantcard.h"
-#include <QGraphicsPixmapItem>
-#include "zombie.h"
-class plantScreen :public QGraphicsView
-{
-private:
-    QGraphicsScene *scene;
-    sun *Sun;
+#include "plant.h"
 
-    Regular_zombie *r;
-    Tall_zombie *t;
-
-    int plant_type = 0;
-
-    PeashooterCard *_peashooter;
-    PeashooterCard *dragged_peashooter = nullptr;
-
-    Two_PeashooterCard *_two_peashooter;
-    Two_PeashooterCard *dragged_two_peashooter = nullptr;
-
-    WalnutCard *_walnut;
-    WalnutCard *dragged_walnut = nullptr;
-
-    BoomerangCard *_boomerang;
-    BoomerangCard *dragged_boomerang = nullptr;
-
-    JalapenoCard *_jalapeno;
-    JalapenoCard *dragged_jalapeno = nullptr;
-
-    Plum_MineCard *_plum_mine;
-    Plum_MineCard *dragged_plum_mine = nullptr;
-
-    bool IsFree[6][6];
-
-    //QGraphicsPixmapItem *sun;
-    QLabel *scoreSunLabel;
-    QTimer *ShowTimerSun;
-    QTimer *HideTimerSun;
-    int scoreSun=0;
-
+class plantScreen : public QGraphicsView {
+    QGraphicsScene *board;
+    sun *resource;
+    std::array<plantCard*,6> cards{};
+    QGraphicsPixmapItem *preview = nullptr;
+    int selected = -1;
+    bool place(int index, QPointF point);
+    void cancelDrag();
 protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
-
-private slots:
-    void ShowBrain();
-    void HideBrain();
-
+    void resizeEvent(QResizeEvent *event) override;
 public:
-    plantScreen();
+    explicit plantScreen(QGraphicsScene *shared = nullptr, QWidget *parent = nullptr);
     int Round_X(int x);
     int Round_Y(int y);
     bool CheckFree(int x, int y);
     void MakeFull(int x, int y);
-
-
+    int score() const;
+    void setScore(int value);
+    QPointF cardPosition(int index) const;
+    sun *resourceItem() const { return resource; }
 };
-
-#endif // PLANTSCREEN_H
